@@ -1,0 +1,899 @@
+source: "AstroNvim v6 default keymaps: captured from a stock AstroNvim template config, then checked against the AstroNvim source (lua/astronvim/plugins/*.lua) and https://docs.astronvim.com/mappings for maps that only appear on LSP attach, in git repos or with optional tools installed"
+maps:
+  - mode: i
+    lhs: <C-'>
+    desc: Toggle terminal
+    rhs: <Esc><Cmd>ToggleTerm<CR>
+  - mode: i
+    lhs: <F7>
+    desc: Toggle terminal
+    rhs: <Esc><Cmd>ToggleTerm<CR>
+  - mode: n
+    lhs: <C-'>
+    desc: Toggle terminal
+    rhs: <Cmd>execute v:count . "ToggleTerm"<CR>
+  - mode: n
+    lhs: <C-Down>
+    desc: Resize split down
+  - mode: n
+    lhs: <C-H>
+    desc: Move to left split
+  - mode: n
+    lhs: <C-K>
+    desc: Move to above split
+  - mode: n
+    lhs: <C-L>
+    desc: Move to right split
+  - mode: n
+    lhs: <C-Left>
+    desc: Resize split left
+  - mode: n
+    lhs: <C-Q>
+    desc: Force quit
+    rhs: <Cmd>q!<CR>
+  - mode: n
+    lhs: <C-Right>
+    desc: Resize split right
+  - mode: n
+    lhs: <C-S>
+    desc: Force write
+    rhs: <Cmd>silent! update! | redraw<CR>
+  - mode: n
+    lhs: <C-Up>
+    desc: Resize split up
+  - mode: n
+    lhs: <F10>
+    desc: "Debugger: Step Over"
+  - mode: n
+    lhs: <F11>
+    desc: "Debugger: Step Into"
+  - mode: n
+    lhs: <F17>
+    desc: "Debugger: Stop"
+  - mode: n
+    lhs: <F21>
+    desc: "Debugger: Conditional Breakpoint"
+  - mode: n
+    lhs: <F23>
+    desc: "Debugger: Step Out"
+  - mode: n
+    lhs: <F29>
+    desc: "Debugger: Restart"
+  - mode: n
+    lhs: <F5>
+    desc: "Debugger: Start"
+  - mode: n
+    lhs: <F6>
+    desc: "Debugger: Pause"
+  - mode: n
+    lhs: <F7>
+    desc: Toggle terminal
+    rhs: <Cmd>execute v:count . "ToggleTerm"<CR>
+  - mode: n
+    lhs: <F9>
+    desc: "Debugger: Toggle Breakpoint"
+  - mode: n
+    lhs: <Leader>/
+    desc: Toggle comment line
+    rhs: gcc
+  - mode: n
+    lhs: <Leader>C
+    desc: Force close buffer
+  - mode: n
+    lhs: <Leader>Q
+    desc: Exit AstroNvim
+    rhs: <Cmd>confirm qall<CR>
+  - mode: n
+    lhs: <Leader>R
+    desc: Rename file
+  - mode: n
+    lhs: <Leader>S.
+    desc: Load current dirsession
+  - mode: n
+    lhs: <Leader>SD
+    desc: Delete a dirsession
+  - mode: n
+    lhs: <Leader>SF
+    desc: Load a dirsession
+  - mode: n
+    lhs: <Leader>SS
+    desc: Save this dirsession
+  - mode: n
+    lhs: <Leader>Sd
+    desc: Delete a session
+  - mode: n
+    lhs: <Leader>Sf
+    desc: Load a session
+  - mode: n
+    lhs: <Leader>Sl
+    desc: Load last session
+  - mode: n
+    lhs: <Leader>Ss
+    desc: Save this session
+  - mode: n
+    lhs: <Leader>St
+    desc: Save this tab's session
+  - mode: n
+    lhs: <Leader>bC
+    desc: Close all buffers
+  - mode: n
+    lhs: <Leader>b\
+    desc: Horizontal split buffer from tabline
+  - mode: n
+    lhs: <Leader>bb
+    desc: Select buffer from tabline
+  - mode: n
+    lhs: <Leader>bc
+    desc: Close all buffers except current
+  - mode: n
+    lhs: <Leader>bd
+    desc: Close buffer from tabline
+  - mode: n
+    lhs: <Leader>bl
+    desc: Close all buffers to the left
+  - mode: n
+    lhs: <Leader>bp
+    desc: Previous buffer
+  - mode: n
+    lhs: <Leader>br
+    desc: Close all buffers to the right
+  - mode: n
+    lhs: <Leader>bse
+    desc: By extension
+  - mode: n
+    lhs: <Leader>bsi
+    desc: By buffer number
+  - mode: n
+    lhs: <Leader>bsm
+    desc: By modification
+  - mode: n
+    lhs: <Leader>bsp
+    desc: By full path
+  - mode: n
+    lhs: <Leader>bsr
+    desc: By relative path
+  - mode: n
+    lhs: <Leader>b|
+    desc: Vertical split buffer from tabline
+  - mode: n
+    lhs: <Leader>c
+    desc: Close buffer
+  - mode: n
+    lhs: <Leader>dB
+    desc: Clear Breakpoints
+  - mode: n
+    lhs: <Leader>dC
+    desc: Conditional Breakpoint (S-F9)
+  - mode: n
+    lhs: <Leader>dE
+    desc: Evaluate Input
+  - mode: n
+    lhs: <Leader>dO
+    desc: Step Out (S-F11)
+  - mode: n
+    lhs: <Leader>dQ
+    desc: Terminate Session (S-F5)
+  - mode: n
+    lhs: <Leader>dR
+    desc: Toggle REPL
+  - mode: n
+    lhs: <Leader>db
+    desc: Toggle Breakpoint (F9)
+  - mode: n
+    lhs: <Leader>dc
+    desc: Start/Continue (F5)
+  - mode: n
+    lhs: <Leader>dh
+    desc: Debugger Hover
+  - mode: n
+    lhs: <Leader>di
+    desc: Step Into (F11)
+  - mode: n
+    lhs: <Leader>do
+    desc: Step Over (F10)
+  - mode: n
+    lhs: <Leader>dp
+    desc: Pause (F6)
+  - mode: n
+    lhs: <Leader>dq
+    desc: Close Session
+  - mode: n
+    lhs: <Leader>dr
+    desc: Restart (C-F5)
+  - mode: n
+    lhs: <Leader>ds
+    desc: Run To Cursor
+  - mode: n
+    lhs: <Leader>du
+    desc: Toggle Debugger UI
+  - mode: n
+    lhs: <Leader>e
+    desc: Toggle Explorer
+    rhs: <Cmd>Neotree toggle<CR>
+  - mode: n
+    lhs: <Leader>f'
+    desc: Find marks
+  - mode: n
+    lhs: <Leader>f<CR>
+    desc: Resume previous search
+  - mode: n
+    lhs: <Leader>fC
+    desc: Find commands
+  - mode: n
+    lhs: <Leader>fF
+    desc: Find all files
+  - mode: n
+    lhs: <Leader>fO
+    desc: Find old files (cwd)
+  - mode: n
+    lhs: <Leader>fT
+    desc: Find TODOs
+  - mode: n
+    lhs: <Leader>fa
+    desc: Find AstroNvim config files
+  - mode: n
+    lhs: <Leader>fb
+    desc: Find buffers
+  - mode: n
+    lhs: <Leader>fc
+    desc: Find word under cursor
+  - mode: n
+    lhs: <Leader>ff
+    desc: Find files
+  - mode: n
+    lhs: <Leader>fg
+    desc: Find git files
+  - mode: n
+    lhs: <Leader>fh
+    desc: Find help
+  - mode: n
+    lhs: <Leader>fk
+    desc: Find keymaps
+  - mode: n
+    lhs: <Leader>fl
+    desc: Find lines
+  - mode: n
+    lhs: <Leader>fm
+    desc: Find man
+  - mode: n
+    lhs: <Leader>fn
+    desc: Find notifications
+  - mode: n
+    lhs: <Leader>fo
+    desc: Find old files
+  - mode: n
+    lhs: <Leader>fp
+    desc: Find projects
+  - mode: n
+    lhs: <Leader>fr
+    desc: Find registers
+  - mode: n
+    lhs: <Leader>fs
+    desc: Find buffers/recent/files
+  - mode: n
+    lhs: <Leader>ft
+    desc: Find themes
+  - mode: n
+    lhs: <Leader>fu
+    desc: Find undo history
+  - mode: n
+    lhs: <Leader>gC
+    desc: Git commits (current file)
+  - mode: n
+    lhs: <Leader>gT
+    desc: Git stash
+  - mode: n
+    lhs: <Leader>gb
+    desc: Git branches
+  - mode: n
+    lhs: <Leader>gc
+    desc: Git commits (repository)
+  - mode: n
+    lhs: <Leader>go
+    desc: Git browse (open)
+  - mode: n
+    lhs: <Leader>gt
+    desc: Git status
+  - mode: n
+    lhs: <Leader>h
+    desc: Home Screen
+  - mode: n
+    lhs: <Leader>lD
+    desc: Search diagnostics
+  - mode: n
+    lhs: <Leader>lS
+    desc: Symbols outline
+  - mode: n
+    lhs: <Leader>ld
+    desc: Hover diagnostics
+  - mode: n
+    lhs: <Leader>li
+    desc: Lsp Information
+  - mode: n
+    lhs: <Leader>ls
+    desc: Search symbols
+  - mode: n
+    lhs: <Leader>n
+    desc: New File
+    rhs: <Cmd>enew<CR>
+  - mode: n
+    lhs: <Leader>o
+    desc: Toggle Explorer Focus
+  - mode: n
+    lhs: <Leader>pM
+    desc: Mason Update
+    rhs: <Cmd>MasonToolsUpdate<CR>
+  - mode: n
+    lhs: <Leader>pS
+    desc: Plugins Sync
+  - mode: n
+    lhs: <Leader>pU
+    desc: Plugins Update
+  - mode: n
+    lhs: <Leader>pa
+    desc: Update Lazy and Mason
+  - mode: n
+    lhs: <Leader>pi
+    desc: Plugins Install
+  - mode: n
+    lhs: <Leader>pm
+    desc: Mason Installer
+  - mode: n
+    lhs: <Leader>ps
+    desc: Plugins Status
+  - mode: n
+    lhs: <Leader>pu
+    desc: Plugins Check Updates
+  - mode: n
+    lhs: <Leader>q
+    desc: Quit Window
+    rhs: <Cmd>confirm q<CR>
+  - mode: n
+    lhs: <Leader>tf
+    desc: ToggleTerm float
+    rhs: <Cmd>ToggleTerm direction=float<CR>
+  - mode: n
+    lhs: <Leader>th
+    desc: ToggleTerm horizontal split
+    rhs: <Cmd>ToggleTerm size=10 direction=horizontal<CR>
+  - mode: n
+    lhs: <Leader>tp
+    desc: ToggleTerm python
+  - mode: n
+    lhs: <Leader>tv
+    desc: ToggleTerm vertical split
+    rhs: <Cmd>ToggleTerm size=80 direction=vertical<CR>
+  - mode: n
+    lhs: <Leader>u>
+    desc: Toggle foldcolumn
+  - mode: n
+    lhs: <Leader>uA
+    desc: Toggle rooter autochdir
+  - mode: n
+    lhs: <Leader>uC
+    desc: Toggle autocompletion (global)
+  - mode: n
+    lhs: <Leader>uD
+    desc: Dismiss notifications
+  - mode: n
+    lhs: <Leader>uN
+    desc: Toggle Notifications
+  - mode: n
+    lhs: <Leader>uS
+    desc: Toggle conceal
+  - mode: n
+    lhs: <Leader>uV
+    desc: Toggle virtual lines
+  - mode: n
+    lhs: <Leader>uZ
+    desc: Toggle zen mode
+  - mode: n
+    lhs: <Leader>ua
+    desc: Toggle autopairs
+  - mode: n
+    lhs: <Leader>ub
+    desc: Toggle background
+  - mode: n
+    lhs: <Leader>uc
+    desc: Toggle autocompletion (buffer)
+  - mode: n
+    lhs: <Leader>ud
+    desc: Toggle diagnostics
+  - mode: n
+    lhs: <Leader>ug
+    desc: Toggle signcolumn
+  - mode: n
+    lhs: <Leader>ui
+    desc: Change indent setting
+  - mode: n
+    lhs: <Leader>ul
+    desc: Toggle statusline
+  - mode: n
+    lhs: <Leader>un
+    desc: Change line numbering
+  - mode: n
+    lhs: <Leader>up
+    desc: Toggle paste mode
+  - mode: n
+    lhs: <Leader>ur
+    desc: Toggle reference highlighting
+  - mode: n
+    lhs: <Leader>us
+    desc: Toggle spellcheck
+  - mode: n
+    lhs: <Leader>ut
+    desc: Toggle tabline
+  - mode: n
+    lhs: <Leader>uu
+    desc: Toggle URL highlight
+  - mode: n
+    lhs: <Leader>uv
+    desc: Toggle virtual text
+  - mode: n
+    lhs: <Leader>uw
+    desc: Toggle wrap
+  - mode: n
+    lhs: <Leader>uy
+    desc: Toggle syntax highlight (buffer)
+  - mode: n
+    lhs: <Leader>uz
+    desc: Toggle color highlight
+  - mode: n
+    lhs: <Leader>u|
+    desc: Toggle indent guides
+  - mode: n
+    lhs: <Leader>w
+    desc: Save
+    rhs: <Cmd>w<CR>
+  - mode: n
+    lhs: <Leader>xl
+    desc: Location List
+    rhs: <Cmd>lopen<CR>
+  - mode: n
+    lhs: <Leader>xq
+    desc: Quickfix List
+    rhs: <Cmd>copen<CR>
+  - mode: n
+    lhs: <NL>
+    desc: Move to below split
+  - mode: n
+    lhs: <lt>b
+    desc: Move buffer tab left
+  - mode: n
+    lhs: ">b"
+    desc: Move buffer tab right
+  - mode: n
+    lhs: "[T"
+    desc: Previous TODO comment
+  - mode: n
+    lhs: "[b"
+    desc: Previous buffer
+  - mode: n
+    lhs: "[e"
+    desc: Previous error
+  - mode: n
+    lhs: "[r"
+    desc: Previous reference
+  - mode: n
+    lhs: "[t"
+    desc: Previous tab
+  - mode: n
+    lhs: "[w"
+    desc: Previous warning
+  - mode: n
+    lhs: \
+    desc: Horizontal Split
+    rhs: <Cmd>split<CR>
+  - mode: n
+    lhs: "]T"
+    desc: Next TODO comment
+  - mode: n
+    lhs: "]b"
+    desc: Next buffer
+  - mode: n
+    lhs: "]e"
+    desc: Next error
+  - mode: n
+    lhs: "]r"
+    desc: Next reference
+  - mode: n
+    lhs: "]t"
+    desc: Next tab
+  - mode: n
+    lhs: "]w"
+    desc: Next warning
+  - mode: n
+    lhs: gcO
+    desc: Add Comment Above
+    rhs: O<Esc>Vcx<Esc><Cmd>normal gcc<CR>fxa<BS>
+  - mode: n
+    lhs: gco
+    desc: Add Comment Below
+    rhs: o<Esc>Vcx<Esc><Cmd>normal gcc<CR>fxa<BS>
+  - mode: n
+    lhs: gl
+    desc: Hover diagnostics
+  - mode: n
+    lhs: j
+    desc: Move cursor down
+    rhs: "v:count == 0 ? 'gj' : 'j'"
+  - mode: n
+    lhs: k
+    desc: Move cursor up
+    rhs: "v:count == 0 ? 'gk' : 'k'"
+  - mode: n
+    lhs: "|"
+    desc: Vertical Split
+    rhs: <Cmd>vsplit<CR>
+  - mode: s
+    lhs: <Leader>dE
+    desc: Evaluate Selection
+  - mode: s
+    lhs: <S-Tab>
+    desc: Unindent line
+    rhs: <lt>gv
+  - mode: s
+    lhs: <Tab>
+    desc: Indent line
+    rhs: ">gv"
+  - mode: t
+    lhs: <C-'>
+    desc: Toggle terminal
+    rhs: <Cmd>ToggleTerm<CR>
+  - mode: t
+    lhs: <C-H>
+    desc: Terminal left window navigation
+  - mode: t
+    lhs: <C-K>
+    desc: Terminal up window navigation
+  - mode: t
+    lhs: <C-L>
+    desc: Terminal right window navigation
+  - mode: t
+    lhs: <F7>
+    desc: Toggle terminal
+    rhs: <Cmd>ToggleTerm<CR>
+  - mode: t
+    lhs: <NL>
+    desc: Terminal down window navigation
+  - mode: x
+    lhs: <C-S>
+    desc: Force write
+    rhs: <Cmd>silent! update! | redraw<CR>
+  - mode: x
+    lhs: <Leader>/
+    desc: Toggle comment
+    rhs: gc
+  - mode: x
+    lhs: <Leader>dE
+    desc: Evaluate Selection
+  - mode: x
+    lhs: <Leader>go
+    desc: Git browse (open)
+  - mode: x
+    lhs: <S-Tab>
+    desc: Unindent line
+    rhs: <lt>gv
+  - mode: x
+    lhs: <Tab>
+    desc: Indent line
+    rhs: ">gv"
+  - mode: x
+    lhs: j
+    desc: Move cursor down
+    rhs: "v:count == 0 ? 'gj' : 'j'"
+  - mode: x
+    lhs: k
+    desc: Move cursor up
+    rhs: "v:count == 0 ? 'gk' : 'k'"
+  - mode: n
+    lhs: K
+    desc: Hover document
+    plugin: astrolsp
+  - mode: n
+    lhs: gd
+    desc: Go to definition
+    plugin: astrolsp
+  - mode: n
+    lhs: gD
+    desc: Go to declaration
+    plugin: astrolsp
+  - mode: n
+    lhs: gy
+    desc: Go to type definition
+    plugin: astrolsp
+  - mode: n
+    lhs: gri
+    desc: Go to implementation
+    plugin: astrolsp
+  - mode: n
+    lhs: grr
+    desc: References
+    plugin: astrolsp
+  - mode: n
+    lhs: gra
+    desc: LSP code actions
+    plugin: astrolsp
+  - mode: x
+    lhs: gra
+    desc: LSP code actions
+    plugin: astrolsp
+  - mode: n
+    lhs: grn
+    desc: Rename (LSP)
+    plugin: astrolsp
+  - mode: n
+    lhs: gO
+    desc: Document symbols
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>la
+    desc: LSP code actions
+    plugin: astrolsp
+  - mode: x
+    lhs: <Leader>la
+    desc: LSP code actions
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>lA
+    desc: LSP source code actions
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>lf
+    desc: Format document (LSP)
+    plugin: astrolsp
+  - mode: x
+    lhs: <Leader>lf
+    desc: Format document (LSP)
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>lh
+    desc: Signature help (LSP)
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>lr
+    desc: Rename current symbol (LSP)
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>lR
+    desc: Search references (LSP)
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>lG
+    desc: Workspace symbols (LSP)
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>lw
+    desc: Workspace diagnostics (LSP)
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>lI
+    desc: None-ls information
+    plugin: astrolsp
+  - mode: n
+    lhs: "]y"
+    desc: Next document symbol (LSP)
+    plugin: astrolsp
+  - mode: n
+    lhs: "[y"
+    desc: Previous document symbol (LSP)
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>uh
+    desc: Toggle LSP inlay hints (buffer)
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>uH
+    desc: Toggle LSP inlay hints (global)
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>uL
+    desc: Toggle LSP CodeLens
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>uY
+    desc: Toggle LSP semantic tokens (buffer)
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>uf
+    desc: Toggle autoformatting (buffer)
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>uF
+    desc: Toggle autoformatting (global)
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>fw
+    desc: Find words (live grep)
+  - mode: n
+    lhs: <Leader>fW
+    desc: Find words in all files (live grep, hidden)
+  - mode: n
+    lhs: <Leader>tl
+    desc: ToggleTerm lazygit
+  - mode: n
+    lhs: <Leader>tn
+    desc: ToggleTerm node
+  - mode: n
+    lhs: <Leader>tt
+    desc: ToggleTerm btm
+  - mode: i
+    lhs: jj
+    desc: Escape insert mode
+    plugin: better-escape.nvim
+  - mode: i
+    lhs: jk
+    desc: Escape insert mode
+    plugin: better-escape.nvim
+  - mode: i
+    lhs: <C-Space>
+    desc: Open completion menu
+    plugin: blink.cmp
+  - mode: i
+    lhs: <CR>
+    desc: Accept completion (menu open)
+    plugin: blink.cmp
+  - mode: i
+    lhs: <Tab>
+    desc: Next completion / next snippet location
+    plugin: blink.cmp
+  - mode: i
+    lhs: <S-Tab>
+    desc: Previous completion / previous snippet location
+    plugin: blink.cmp
+  - mode: i
+    lhs: <Down>
+    desc: Next completion (menu open)
+    plugin: blink.cmp
+  - mode: i
+    lhs: <Up>
+    desc: Previous completion (menu open)
+    plugin: blink.cmp
+  - mode: i
+    lhs: <C-N>
+    desc: Next completion
+    plugin: blink.cmp
+  - mode: i
+    lhs: <C-P>
+    desc: Previous completion
+    plugin: blink.cmp
+  - mode: i
+    lhs: <C-J>
+    desc: Next completion (menu open)
+    plugin: blink.cmp
+  - mode: i
+    lhs: <C-K>
+    desc: Previous completion (menu open)
+    plugin: blink.cmp
+  - mode: i
+    lhs: <C-E>
+    desc: Cancel completion (menu open)
+    plugin: blink.cmp
+  - mode: i
+    lhs: <C-U>
+    desc: Scroll completion docs up (menu open)
+    plugin: blink.cmp
+  - mode: i
+    lhs: <C-D>
+    desc: Scroll completion docs down (menu open)
+    plugin: blink.cmp
+  - mode: n
+    lhs: <Leader>ll
+    desc: LSP CodeLens refresh
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>lL
+    desc: LSP CodeLens run
+    plugin: astrolsp
+  - mode: n
+    lhs: gI
+    desc: Implementation of current symbol
+    plugin: astrolsp
+  - mode: n
+    lhs: gK
+    desc: Signature help
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>u?
+    desc: Toggle automatic signature help
+    plugin: astrolsp
+  - mode: s
+    lhs: <Leader>lf
+    desc: Format buffer
+    plugin: astrolsp
+  - mode: n
+    lhs: <Leader>gl
+    desc: View Git blame
+  - mode: n
+    lhs: <Leader>gL
+    desc: View full Git blame
+  - mode: n
+    lhs: <Leader>gp
+    desc: Preview Git hunk
+  - mode: n
+    lhs: <Leader>gr
+    desc: Reset Git hunk
+  - mode: x
+    lhs: <Leader>gr
+    desc: Reset Git hunk
+  - mode: n
+    lhs: <Leader>gR
+    desc: Reset Git buffer
+  - mode: n
+    lhs: <Leader>gs
+    desc: Stage/Unstage Git hunk
+  - mode: x
+    lhs: <Leader>gs
+    desc: Stage Git hunk
+  - mode: n
+    lhs: <Leader>gS
+    desc: Stage Git buffer
+  - mode: n
+    lhs: <Leader>gd
+    desc: View Git diff
+  - mode: n
+    lhs: "[G"
+    desc: First Git hunk
+  - mode: n
+    lhs: "[g"
+    desc: Previous Git hunk
+  - mode: n
+    lhs: "]G"
+    desc: Last Git hunk
+  - mode: n
+    lhs: "]g"
+    desc: Next Git hunk
+  - mode: o
+    lhs: ig
+    desc: inside Git hunk
+    rhs: ":<C-U>Gitsigns select_hunk<CR>"
+  - mode: x
+    lhs: ig
+    desc: inside Git hunk
+    rhs: ":<C-U>Gitsigns select_hunk<CR>"
+  - mode: n
+    lhs: <Leader>gg
+    desc: ToggleTerm lazygit
+  - mode: n
+    lhs: <Leader>tu
+    desc: ToggleTerm gdu
+groups:
+  - mode: n
+    lhs: <Leader>d
+    desc:  Debugger
+  - mode: n
+    lhs: <Leader>t
+    desc:  Terminal
+  - mode: n
+    lhs: <Leader>u
+    desc:  UI/UX
+  - mode: n
+    lhs: <Leader>x
+    desc:  Quickfix/Lists
+  - mode: n
+    lhs: <Leader>S
+    desc: 󱂬 Session
+  - mode: n
+    lhs: <Leader>l
+    desc:  Language Tools
+  - mode: n
+    lhs: <Leader>g
+    desc: 󰊢 Git
+  - mode: n
+    lhs: <Leader>bs
+    desc: 󰒺 Sort Buffers
+  - mode: n
+    lhs: <Leader>b
+    desc: 󰓩 Buffers
+  - mode: n
+    lhs: <Leader>f
+    desc:  Find
+  - mode: n
+    lhs: <Leader>p
+    desc: 󰏖 Packages
+  - mode: v
+    lhs: <Leader>d
+    desc:  Debugger
+  - mode: x
+    lhs: <Leader>l
+    desc: " Language Tools"

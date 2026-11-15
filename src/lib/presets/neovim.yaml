@@ -1,0 +1,256 @@
+source: Neovim 0.12.6 built-in default keymaps, captured from a clean Neovim (nvim_get_keymap)
+maps:
+  - mode: i
+    lhs: <C-S>
+    desc: vim.lsp.buf.signature_help()
+  - mode: i
+    lhs: <C-U>
+    desc: :help i_CTRL-U-default
+    rhs: <C-G>u<C-U>
+  - mode: i
+    lhs: <C-W>
+    desc: :help i_CTRL-W-default
+    rhs: <C-G>u<C-W>
+  - mode: i
+    lhs: <S-Tab>
+    desc: vim.snippet.jump if active, otherwise <S-Tab>
+  - mode: i
+    lhs: <Tab>
+    desc: vim.snippet.jump if active, otherwise <Tab>
+  - mode: n
+    lhs: "%"
+    rhs: <Plug>(MatchitNormalForward)
+  - mode: n
+    lhs: "&"
+    desc: :help &-default
+    rhs: :&&<CR>
+  - mode: n
+    lhs: <C-W><C-D>
+    desc: Show diagnostics under the cursor
+    rhs: <C-W>d
+  - mode: n
+    lhs: <C-W>d
+    desc: Show diagnostics under the cursor
+  - mode: n
+    lhs: Y
+    desc: :help Y-default
+    rhs: y$
+  - mode: n
+    lhs: "[ "
+    desc: Add empty line above cursor
+  - mode: n
+    lhs: "[%"
+    rhs: <Plug>(MatchitNormalMultiBackward)
+  - mode: n
+    lhs: "[<C-L>"
+    desc: :lpfile
+  - mode: n
+    lhs: "[<C-Q>"
+    desc: :cpfile
+  - mode: n
+    lhs: "[<C-T>"
+    desc: :ptprevious
+  - mode: n
+    lhs: "[A"
+    desc: :rewind
+  - mode: n
+    lhs: "[B"
+    desc: :brewind
+  - mode: n
+    lhs: "[D"
+    desc: Jump to the first diagnostic in the current buffer
+  - mode: n
+    lhs: "[L"
+    desc: :lrewind
+  - mode: n
+    lhs: "[Q"
+    desc: :crewind
+  - mode: n
+    lhs: "[a"
+    desc: :previous
+  - mode: n
+    lhs: "[d"
+    desc: Jump to the previous diagnostic in the current buffer
+  - mode: n
+    lhs: "[l"
+    desc: :lprevious
+  - mode: n
+    lhs: "[q"
+    desc: :cprevious
+  - mode: n
+    lhs: "] "
+    desc: Add empty line below cursor
+  - mode: n
+    lhs: "]%"
+    rhs: <Plug>(MatchitNormalMultiForward)
+  - mode: n
+    lhs: "]<C-L>"
+    desc: :lnfile
+  - mode: n
+    lhs: "]<C-Q>"
+    desc: :cnfile
+  - mode: n
+    lhs: "]<C-T>"
+    desc: :ptnext
+  - mode: n
+    lhs: "]A"
+    desc: :last
+  - mode: n
+    lhs: "]B"
+    desc: :blast
+  - mode: n
+    lhs: "]D"
+    desc: Jump to the last diagnostic in the current buffer
+  - mode: n
+    lhs: "]L"
+    desc: :llast
+  - mode: n
+    lhs: "]Q"
+    desc: :clast
+  - mode: n
+    lhs: "]a"
+    desc: :next
+  - mode: n
+    lhs: "]d"
+    desc: Jump to the next diagnostic in the current buffer
+  - mode: n
+    lhs: "]l"
+    desc: :lnext
+  - mode: n
+    lhs: "]q"
+    desc: :cnext
+  - mode: n
+    lhs: g%
+    rhs: <Plug>(MatchitNormalBackward)
+  - mode: n
+    lhs: gO
+    desc: vim.lsp.buf.document_symbol()
+  - mode: n
+    lhs: gc
+    desc: Toggle comment
+  - mode: n
+    lhs: gcc
+    desc: Toggle comment line
+  - mode: n
+    lhs: gra
+    desc: vim.lsp.buf.code_action()
+  - mode: n
+    lhs: gri
+    desc: vim.lsp.buf.implementation()
+  - mode: n
+    lhs: grn
+    desc: vim.lsp.buf.rename()
+  - mode: n
+    lhs: grr
+    desc: vim.lsp.buf.references()
+  - mode: n
+    lhs: grt
+    desc: vim.lsp.buf.type_definition()
+  - mode: n
+    lhs: grx
+    desc: vim.lsp.codelens.run()
+  - mode: n
+    lhs: gx
+    desc: Opens filepath or URI under cursor with the system handler (file explorer, web browser, …)
+  - mode: o
+    lhs: "%"
+    rhs: <Plug>(MatchitOperationForward)
+  - mode: o
+    lhs: "[%"
+    rhs: <Plug>(MatchitOperationMultiBackward)
+  - mode: o
+    lhs: "]%"
+    rhs: <Plug>(MatchitOperationMultiForward)
+  - mode: o
+    lhs: an
+    desc: Select parent (outer) node
+  - mode: o
+    lhs: g%
+    rhs: <Plug>(MatchitOperationBackward)
+  - mode: o
+    lhs: gc
+    desc: Comment textobject
+  - mode: o
+    lhs: in
+    desc: Select child (inner) node
+  - mode: s
+    lhs: <C-S>
+    desc: vim.lsp.buf.signature_help()
+  - mode: x
+    lhs: "#"
+    desc: :help v_#-default
+  - mode: x
+    lhs: "%"
+    rhs: <Plug>(MatchitVisualForward)
+  - mode: x
+    lhs: "*"
+    desc: :help v_star-default
+  - mode: x
+    lhs: "@"
+    desc: :help v_@-default
+    rhs: "mode() ==# 'V' ? ':normal! @'.getcharstr().'<CR>' : '@'"
+  - mode: x
+    lhs: Q
+    desc: :help v_Q-default
+    rhs: "mode() ==# 'V' ? ':normal! @<C-R>=reg_recorded()<CR><CR>' : 'Q'"
+  - mode: x
+    lhs: "[%"
+    rhs: <Plug>(MatchitVisualMultiBackward)
+  - mode: x
+    lhs: "[N"
+    desc: Select previous sibling node
+  - mode: x
+    lhs: "[n"
+    desc: Select previous node
+  - mode: x
+    lhs: "]%"
+    rhs: <Plug>(MatchitVisualMultiForward)
+  - mode: x
+    lhs: "]N"
+    desc: Select next sibling node
+  - mode: x
+    lhs: "]n"
+    desc: Select next node
+  - mode: x
+    lhs: a%
+    rhs: <Plug>(MatchitVisualTextObject)
+  - mode: x
+    lhs: an
+    desc: Select parent (outer) node
+  - mode: x
+    lhs: g%
+    rhs: <Plug>(MatchitVisualBackward)
+  - mode: x
+    lhs: gc
+    desc: Toggle comment
+  - mode: x
+    lhs: gra
+    desc: vim.lsp.buf.code_action()
+  - mode: x
+    lhs: gx
+    desc: Opens filepath or URI under cursor with the system handler (file explorer, web browser, …)
+  - mode: x
+    lhs: in
+    desc: Select child (inner) node
+  # Missing from the nvim_get_keymap capture; defined in runtime/lua/vim/_core/defaults.lua.
+  - mode: n
+    lhs: <C-L>
+    desc: :help CTRL-L-default
+    rhs: <Cmd>nohlsearch<Bar>diffupdate<Bar>normal! <C-L><CR>
+  - mode: n
+    lhs: "[t"
+    desc: :tprevious
+  - mode: n
+    lhs: "]t"
+    desc: :tnext
+  - mode: n
+    lhs: "[T"
+    desc: :trewind
+  - mode: n
+    lhs: "]T"
+    desc: :tlast
+  # Set on LspAttach (runtime/lua/vim/lsp/client.lua), like grr/gra/grn.
+  - mode: n
+    lhs: K
+    desc: vim.lsp.buf.hover() (when a language server is attached)
+groups: []

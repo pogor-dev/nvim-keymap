@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "examples.schema.json",
+  "title": "Recorded keymap examples",
+  "description": "Before/after examples recorded in a real Neovim by `pnpm gen:examples` (scripts/examples/generate.ts). Mirrors the Example, Snapshot and Range types in src/lib/examples.ts.",
+  "type": "object",
+  "required": ["generatedWith", "examples"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "generatedWith": {
+      "description": "`nvim --version` of the Neovim the examples were recorded in.",
+      "type": "string",
+      "pattern": "^NVIM v\\d+\\.\\d+\\.\\d+"
+    },
+    "examples": {
+      "description": "Keyed by `mode lhs` for stock keys (`n dw`) or `Plugin:mode lhs` for a plugin's map (`AstroNvim:n <Leader>/`).",
+      "type": "object",
+      "propertyNames": { "pattern": "^([^: ]+:)?[nvxsoict] \\S" },
+      "additionalProperties": { "$ref": "#/$defs/example" }
+    }
+  },
+  "$defs": {
+    "position": {
+      "description": "[line (1-based), column (0-based byte)].",
+      "type": "array",
+      "prefixItems": [
+        { "type": "integer", "minimum": 1 },
+        { "type": "integer", "minimum": 0 }
+      ],
+      "items": false,
+      "minItems": 2
+    },
+    "snapshot": {
+      "description": "Editor state captured over RPC.",
+      "type": "object",
+      "required": ["lines", "cursor", "mode"],
+      "additionalProperties": false,
+      "properties": {
+        "lines": { "type": "array", "items": { "type": "string" } },
+        "cursor": { "$ref": "#/$defs/position" },
+        "mode": {
+          "description": "nvim_get_mode().mode: n, i, v, V, \\u0016 (Block), R, ic, s…",
+          "type": "string",
+          "minLength": 1
+        },
+        "visual": {
+          "description": "The Visual selection: its kind and the other end (getpos(\"v\")).",
+          "type": "object",
+          "required": ["kind", "from"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["v", "V", "b"] },
+            "from": { "$ref": "#/$defs/position" }
+          }
+        },
+        "reg": { "description": "Unnamed register, when the keys changed it.", "type": "string" }
+      }
+    },
+    "range": {
+      "description": "What an operator acts on with the motion (Neovim's `[ and `] marks).",
+      "type": "object",
+      "required": ["kind", "from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["v", "V", "b"] },
+        "from": { "$ref": "#/$defs/position" },
+        "to": { "$ref": "#/$defs/position" }
+      }
+    },
+    "example": {
+      "type": "object",
+      "required": ["explain"],
+      "additionalProperties": false,
+      "properties": {
+        "explain": {
+          "description": "Plain-language explanation. In a `count` example, `{N}` stands for the typed count.",
+          "type": "string",
+          "minLength": 1
+        },
+        "keys": { "description": "Keys sent to Neovim, in Vim notation.", "type": "string" },
+        "shown": {
+          "description": "Keys to show instead of `keys` (a plugin map recorded by pressing what it runs).",
+          "type": "string"
+        },
+        "plugin": {
+          "description": "The distro/plugin this example is for; stock Vim/Neovim when unset.",
+          "type": "string"
+        },
+        "setup": { "description": "Keys run before the `before` snapshot.", "type": "string" },
+        "reg": { "description": "Unnamed register contents before the keys.", "type": "string" },
+        "before": { "$ref": "#/$defs/snapshot" },
+        "after": { "$ref": "#/$defs/snapshot" },
+        "range": { "$ref": "#/$defs/range" },
+        "motion": {
+          "description": "The motion or text object part (`w`, `f(`, `iw`) of a ranged example.",
+          "type": "string"
+        },
+        "derived": {
+          "description": "An operator + motion pair (`dw`) rather than a key of its own.",
+          "const": true
+        },
+        "count": { "$ref": "#/$defs/example" },
+        "more": {
+          "description": "Extra examples, like the same key in Visual Block mode.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/example" }
+        }
+      },
+      "dependentRequired": { "after": ["before"], "range": ["before"] }
+    }
+  }
+}
