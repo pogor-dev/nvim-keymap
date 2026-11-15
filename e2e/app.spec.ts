@@ -10,10 +10,13 @@ const legend = (page: Page, name: string) =>
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
+  // The app renders a task after load and the real keys fill in a task later; keys typed before
+  // then have no listener yet. Wait for a real key so typing in a test never races the startup.
+  await expect(keyCap(page, "u")).toContainText("Undo");
 });
 
 test("shows Vim, Neovim and AstroNvim defaults with nothing loaded", async ({ page }) => {
-  await expect(page.getByText("Stock Vim, Neovim and AstroNvim defaults")).toBeVisible();
+  await expect(page.getByTestId("sources")).toContainText("Neovim 0.12 + AstroNvim v6 defaults");
   await expect(page.getByTestId("sources")).toContainText("leader Space");
   await expect(keyCap(page, "u")).toContainText("Undo");
   await expect(keyCap(page, "j")).toContainText(/down/i);
@@ -35,7 +38,7 @@ test("shows Vim, Neovim and AstroNvim defaults with nothing loaded", async ({ pa
 });
 
 test("insert mode shows completion and jk escape", async ({ page }) => {
-  await page.getByRole("button", { name: /^Insert/ }).click();
+  await page.getByRole("radio", { name: /^Insert/ }).click();
   await expect(keyCap(page, "j")).toContainText("+");
   await page.keyboard.press("j");
   await expect(keyCap(page, "k")).toContainText("Escape insert mode");
@@ -132,11 +135,11 @@ test("a clicked key stays pinned in Details while hovering others", async ({ pag
 });
 
 test("view preferences survive a reload (localStorage)", async ({ page }) => {
-  await page.getByRole("button", { name: /^Insert/ }).click();
+  await page.getByRole("radio", { name: /^Insert/ }).click();
   await legend(page, "Plugin").click();
   await page.reload();
-  await expect(page.getByRole("button", { name: /^Insert \d/ })).toHaveAttribute(
-    "aria-pressed",
+  await expect(page.getByRole("radio", { name: /^Insert \d/ })).toHaveAttribute(
+    "aria-checked",
     "true",
   );
   await expect(legend(page, "Plugin")).toHaveAttribute("aria-pressed", "false");
@@ -170,12 +173,12 @@ test("privacy page and offline guarantee", async ({ page }) => {
 
 /** Switch to a mode tab by its label (the tab also shows its key count). */
 const tab = (page: Page, label: string) =>
-  page.getByRole("button", { name: new RegExp(`^${label} \\d`) });
+  page.getByRole("radio", { name: new RegExp(`^${label} \\d`) });
 
 test("only the Normal, Insert, Visual and Command tabs are shown", async ({ page }) => {
   for (const label of ["Normal", "Insert", "Visual", "Command"])
     await expect(tab(page, label)).toBeVisible();
-  await expect(page.getByRole("button", { name: /^(Operator|Select|Terminal) \d/ })).toHaveCount(0);
+  await expect(page.getByRole("radio", { name: /^(Operator|Select|Terminal) \d/ })).toHaveCount(0);
 });
 
 test("visual mode: text objects, Block-mode variants and Git hunks", async ({ page }) => {
@@ -227,6 +230,18 @@ test("breadcrumb walks into prefixes and back out", async ({ page }) => {
   await expect(keyCap(page, "u")).toContainText("Undo");
 });
 
+test("the on-screen Esc and Backspace keys step back out of a layer, like the real ones", async ({
+  page,
+}) => {
+  await keyCap(page, "y").click();
+  await expect(keyCap(page, "u")).not.toContainText("Undo");
+  await keyCap(page, "Esc").click();
+  await expect(keyCap(page, "u")).toContainText("Undo");
+  await keyCap(page, "g").click();
+  await keyCap(page, "⌫ Bksp").click();
+  await expect(keyCap(page, "u")).toContainText("Undo");
+});
+
 test("the layer list mirrors the keyboard and selects on click", async ({ page }) => {
   await keyCap(page, "Space").click();
   const list = page.locator("section", { hasText: "This layer" });
@@ -253,4 +268,31 @@ test("a key that is also a prefix gets a diagonal purple corner", async ({ page 
   await expect(q).toContainText("+");
   const bg = await q.evaluate((el) => getComputedStyle(el).backgroundImage);
   expect(bg).toContain("linear-gradient(to right bottom");
+});
+
+test("mode tabs are a radio group: arrow keys move the choice", async ({ page }) => {
+  const group = page.getByRole("radiogroup", { name: "Mode" });
+  await expect(group.getByRole("radio", { checked: true })).toHaveText(/^Normal/);
+  await group.getByRole("radio", { checked: true }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(group.getByRole("radio", { checked: true })).toHaveText(/^Insert/);
+  await expect(group.getByRole("radio", { checked: true })).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(group.getByRole("radio", { checked: true })).toHaveText(/^Normal/);
+});
+
+test("the recorded examples load only when a key's details are opened", async ({ page }) => {
+  const chunks: string[] = [];
+  page.on("request", (r) => chunks.push(r.url()));
+  await page.goto("/");
+  await expect(keyCap(page, "u").first()).toContainText("Undo");
+  expect(chunks.some((u) => /examples-[\w-]+\.js/.test(u))).toBe(false);
+  await keyCap(page, "x").first().click();
+  await expect(page.getByTestId("example").first().getByTestId("example-pane")).toHaveCount(2);
+  expect(chunks.some((u) => /examples-[\w-]+\.js/.test(u))).toBe(true);
+});
+
+test("stores nothing in IndexedDB", async ({ page }) => {
+  await page.getByRole("button", { name: /^u\b/ }).first().click();
+  expect(await page.evaluate(async () => (await indexedDB.databases()).length)).toBe(0);
 });

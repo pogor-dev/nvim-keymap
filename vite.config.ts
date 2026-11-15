@@ -10,7 +10,9 @@ const yaml = (): Plugin => ({
   name: "yaml",
   transform(code, id) {
     if (!/\.ya?ml$/.test(id)) return null;
-    return { code: `export default ${JSON.stringify(parse(code))};`, map: null };
+    // JSON.parse of a string literal parses much faster than the same data as a JS object literal.
+    const json = JSON.stringify(JSON.stringify(parse(code)));
+    return { code: `export default JSON.parse(${json});`, map: null };
   },
 });
 
@@ -18,6 +20,7 @@ export default defineConfig({
   // GitHub Pages serves project sites from /<repo>/; the deploy workflow sets BASE_PATH.
   base: process.env.BASE_PATH ?? "/",
   plugins: [solid(), tailwindcss(), yaml()],
+  json: { stringify: true },
   resolve: {
     alias: { "~": fileURLToPath(new URL("./src", import.meta.url)) },
   },

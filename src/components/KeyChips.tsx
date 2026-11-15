@@ -10,7 +10,7 @@ export function KeyChips(props: { keys: KeyToken[]; leader?: KeyToken[] }) {
     <span class="inline-flex flex-wrap items-center gap-0.5">
       <For each={props.keys}>
         {(t) => (
-          <Kbd class={tokenId(t) === lid() ? "bg-group/20 text-group" : undefined}>
+          <Kbd tone={tokenId(t) === lid() ? "leader" : undefined}>
             {tokenId(t) === lid() ? "Leader" : tokenLabel(t)}
           </Kbd>
         )}

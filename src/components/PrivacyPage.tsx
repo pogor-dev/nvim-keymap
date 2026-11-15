@@ -11,7 +11,7 @@ function Section(props: { title: string; children: JSX.Element }) {
 
 export function PrivacyPage() {
   return (
-    <article class="mx-auto w-full max-w-2xl space-y-6 py-4 text-sm leading-relaxed text-muted-foreground">
+    <article class="mx-auto w-full max-w-2xl space-y-6 py-4 text-sm/relaxed text-muted-foreground">
       <div>
         <a href="#/" class="text-xs hover:text-foreground">
           ← Back to the keyboard

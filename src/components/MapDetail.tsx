@@ -1,6 +1,12 @@
 import { For, Show } from "solid-js";
 import { categorize, CATEGORIES, catFill } from "~/lib/category";
-import { countNote, exampleFor, noPreviewReason, type Example } from "~/lib/examples";
+import {
+  countNote,
+  exampleFor,
+  examplesLoaded,
+  noPreviewReason,
+  type Example,
+} from "~/lib/examples";
 import { SOURCE_LABEL } from "~/lib/model";
 import type { Keymap } from "~/lib/types";
 import { stripIcons } from "~/lib/utils";
@@ -100,7 +106,7 @@ export function MapDetail(props: { map: Keymap }) {
         )}
       </Show>
 
-      <Show when={!props.map.group && !example()?.before}>
+      <Show when={!props.map.group && examplesLoaded() && !example()?.before}>
         <p class="text-xs text-muted-foreground" data-testid="no-preview">
           No before/after preview: {noPreviewReason(props.map)}
         </p>

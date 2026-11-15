@@ -1,9 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import {
   changedLines,
   diffLines,
   countNote,
   exampleFor,
+  loadExamples,
   noPreviewReason,
   inRange,
   inSelection,
@@ -12,6 +13,7 @@ import {
 import { collectMaps, mapsForTab, TABS } from "./model";
 
 const maps = collectMaps();
+beforeAll(() => loadExamples());
 const find = (tab: number, lhs: string) =>
   mapsForTab(maps, TABS[tab]!).find((m) => m.lhs === lhs && !m.group)!;
 

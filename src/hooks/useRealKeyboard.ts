@@ -20,16 +20,7 @@ export function useRealKeyboard() {
     const key = codeToKey(e.code);
     if (!key) return;
     e.preventDefault();
-    const plain = !e.ctrlKey && !e.altKey && !e.shiftKey;
-    // A count typed after an operator (`y2`) is undone before leaving the operator's layer.
-    const opCount = !!state.count() && state.countAfterOp();
-    if (plain && key === "Esc" && opCount) return actions.clearCount();
-    if (plain && key === "BS" && opCount && !state.countUsed()) return actions.eraseCountDigit();
-    if (plain && (key === "Esc" || key === "BS") && state.prefix().length) return actions.back();
-    if (plain && key === "Esc" && state.count()) return actions.clearCount();
-    if (plain && key === "BS" && state.count() && !state.countUsed())
-      return actions.eraseCountDigit();
-    actions.press({ key, ctrl: e.ctrlKey, alt: e.altKey, shift: e.shiftKey, meta: false });
+    actions.type({ key, ctrl: e.ctrlKey, alt: e.altKey, shift: e.shiftKey, meta: false });
   });
 
   useEventListener(window, "keyup", (e) => {

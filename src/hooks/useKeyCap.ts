@@ -55,7 +55,7 @@ export function useKeyCap(key: () => string) {
       if (children() > 0) return "var(--key-group)";
       return undefined;
     },
-    press: () => actions.press(token()),
+    press: () => actions.type(token()),
     hover: () => actions.hover(id()),
   };
 }

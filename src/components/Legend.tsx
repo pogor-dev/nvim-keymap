@@ -40,7 +40,7 @@ export function Legend() {
             >
               <span class="size-2.5 rounded-sm" style={{ background: catColor(c.id) }} />
               {c.label}
-              <span class="text-[10px] text-muted-foreground">{counts()[c.id]}</span>
+              <span class="text-[10px] text-foreground/75">{counts()[c.id]}</span>
             </button>
           );
         }}

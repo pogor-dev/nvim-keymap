@@ -18,24 +18,28 @@
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e",
     "test:e2e": "playwright test",
     "gen:examples": "node scripts/examples/generate.ts",
-    "gen:index": "node scripts/index/generate.ts"
+    "gen:index": "node scripts/index/generate.ts",
+    "lighthouse": "node scripts/lighthouse/run.ts",
+    "lighthouse:badge": "node scripts/lighthouse/badge.ts"
   },
   "dependencies": {
     "@kobalte/core": "^0.13.14",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "fuse.js": "^7.5.0",
-    "solid-js": "^1.9.19",
-    "tailwind-merge": "^3.7.0"
+    "solid-js": "^1.9.19"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.6",
     "ajv": "^8.20.0",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-better-tailwindcss": "4.11.0",
     "eslint-plugin-solid": "^0.19.0",
     "globals": "^17.14.0",
     "neovim": "^5.5.0",

@@ -63,27 +63,33 @@ export function parseQuery(q: string): { text: string; filters: SearchFilters } 
 }
 
 export function createSearch(maps: Keymap[], leader?: KeyToken[]) {
-  const docs: Doc[] = maps.map((map) => ({
-    map,
-    keys: keysLabel(map.keys, leader) + " " + map.lhs,
-    desc: (map.group ? "group " : "") + (map.desc ?? ""),
-    rhs: map.rhs ?? "",
-    plugin: `${map.plugin ?? ""} ${SOURCE_LABEL[map.source]}`,
-    mode: map.mode,
-  }));
-  const fuse = new Fuse(docs, {
-    includeScore: true,
-    ignoreLocation: true,
-    threshold: 0.38,
-    keys: [
-      { name: "desc", weight: 0.5 },
-      { name: "keys", weight: 0.2 },
-      { name: "plugin", weight: 0.2 },
-      { name: "rhs", weight: 0.1 },
-    ],
-  });
+  // Built on the first query, not at startup: nobody searches before the page has painted.
+  let index: { docs: Doc[]; fuse: Fuse<Doc> } | undefined;
+  const build = () => {
+    const docs: Doc[] = maps.map((map) => ({
+      map,
+      keys: keysLabel(map.keys, leader) + " " + map.lhs,
+      desc: (map.group ? "group " : "") + (map.desc ?? ""),
+      rhs: map.rhs ?? "",
+      plugin: `${map.plugin ?? ""} ${SOURCE_LABEL[map.source]}`,
+      mode: map.mode,
+    }));
+    const fuse = new Fuse(docs, {
+      includeScore: true,
+      ignoreLocation: true,
+      threshold: 0.38,
+      keys: [
+        { name: "desc", weight: 0.5 },
+        { name: "keys", weight: 0.2 },
+        { name: "plugin", weight: 0.2 },
+        { name: "rhs", weight: 0.1 },
+      ],
+    });
+    return { docs, fuse };
+  };
 
   return (query: string, limit = 40): Keymap[] => {
+    const { docs, fuse } = (index ??= build());
     const { text, filters } = parseQuery(query);
     const pass = (m: Keymap) =>
       (!filters.modes || filters.modes.includes(m.mode)) &&

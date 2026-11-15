@@ -12,7 +12,21 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: "on-first-retry",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // Every spec runs on a desktop, a tablet and a phone, each in the light and the dark theme.
+  // responsive.spec.ts sets its own viewports, so it runs on the desktop projects only.
+  projects: (["light", "dark"] as const).flatMap((colorScheme) => [
+    { name: `desktop-${colorScheme}`, use: { ...devices["Desktop Chrome"], colorScheme } },
+    {
+      name: `tablet-${colorScheme}`,
+      use: { ...devices["Galaxy Tab S4"], colorScheme },
+      testIgnore: /responsive\.spec/,
+    },
+    {
+      name: `mobile-${colorScheme}`,
+      use: { ...devices["Pixel 7"], colorScheme },
+      testIgnore: /responsive\.spec/,
+    },
+  ]),
   // Test the production bundle (same CSP and assets as GitHub Pages).
   webServer: {
     command: `pnpm build && pnpm preview --port ${PORT} --strictPort`,

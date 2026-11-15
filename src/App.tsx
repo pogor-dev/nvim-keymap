@@ -17,24 +17,30 @@ export default function App() {
   const hash = useHash();
 
   return (
-    <div class="mx-auto flex min-h-screen max-w-[1500px] flex-col gap-4 px-4 py-5 md:px-6">
+    <div class="mx-auto flex min-h-dvh max-w-375 flex-col gap-4 px-3 py-5 sm:px-4 md:px-6">
       <Toolbar />
-      <Show when={hash() !== PRIVACY} fallback={<PrivacyPage />}>
-        <SearchBox />
-        <ModeTabs />
-        <div class="flex flex-wrap items-center gap-3">
-          <Legend />
-          <span class="ml-auto text-xs text-muted-foreground">
-            Stock Vim, Neovim and AstroNvim defaults
-          </span>
-        </div>
-        <Breadcrumb />
-        <Keyboard />
-        <div class="grid gap-4 md:grid-cols-2">
-          <LayerList />
-          <Details />
-        </div>
-      </Show>
+      <main class="flex flex-col gap-4">
+        <Show when={hash() !== PRIVACY} fallback={<PrivacyPage />}>
+          <SearchBox />
+          <ModeTabs />
+          <div class="flex flex-wrap items-center gap-3">
+            <Legend />
+            <span class="ml-auto hidden text-xs text-muted-foreground sm:inline">
+              Stock Vim, Neovim and AstroNvim defaults
+            </span>
+          </div>
+          <Breadcrumb />
+          <Keyboard />
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="order-2 min-w-0 md:order-1">
+              <LayerList />
+            </div>
+            <div class="order-1 min-w-0 md:order-2">
+              <Details />
+            </div>
+          </div>
+        </Show>
+      </main>
       <Footer />
     </div>
   );

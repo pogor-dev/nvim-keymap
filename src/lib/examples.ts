@@ -1,4 +1,4 @@
-import data from "./examples.json";
+import { createSignal } from "solid-js";
 import { categorize } from "./category";
 import { leaderTokens, parseKeys, seqId } from "./keys";
 import { DEFAULT_LEADER, DEFAULT_LOCAL_LEADER } from "./model";
@@ -38,8 +38,6 @@ export interface Example {
   more?: Example[];
 }
 
-const EXAMPLES = (data as unknown as { examples: Record<string, Example> }).examples;
-
 const LEADER = leaderTokens(DEFAULT_LEADER);
 const LOCAL_LEADER = leaderTokens(DEFAULT_LOCAL_LEADER);
 
@@ -47,12 +45,29 @@ const LOCAL_LEADER = leaderTokens(DEFAULT_LOCAL_LEADER);
  * "plugin:mode seqId" -> example (plugin empty for stock keys), so `<C-W>d` and `<C-w>d` resolve
  * to the same entry. JSON keys look like `n dw` or `AstroNvim:n <Leader>/`.
  */
-const INDEX = new Map<string, Example>();
-for (const [k, ex] of Object.entries(EXAMPLES)) {
-  const sp = k.indexOf(" ");
-  const keys = parseKeys(k.slice(sp + 1), LEADER, LOCAL_LEADER);
-  const mode = k.slice(0, sp).split(":").pop()!;
-  if (keys) INDEX.set(`${ex.plugin ?? ""}:${mode} ${seqId(keys)}`, ex);
+function buildIndex(examples: Record<string, Example>): Map<string, Example> {
+  const index = new Map<string, Example>();
+  for (const [k, ex] of Object.entries(examples)) {
+    const sp = k.indexOf(" ");
+    const keys = parseKeys(k.slice(sp + 1), LEADER, LOCAL_LEADER);
+    const mode = k.slice(0, sp).split(":").pop()!;
+    if (keys) index.set(`${ex.plugin ?? ""}:${mode} ${seqId(keys)}`, ex);
+  }
+  return index;
+}
+
+/**
+ * The recorded examples (~400 KB) are a separate chunk, fetched the first time a key's details
+ * are shown, so they don't weigh on the first paint. Components re-render when it arrives.
+ */
+const [INDEX, setIndex] = createSignal<Map<string, Example>>();
+let loading: Promise<void> | undefined;
+/** Whether the examples chunk has arrived (until then, don't claim a key has no preview). */
+export const examplesLoaded = () => INDEX() !== undefined;
+export function loadExamples(): Promise<void> {
+  return (loading ??= import("./examples.json").then((m) =>
+    setIndex(buildIndex((m.default as unknown as { examples: Record<string, Example> }).examples)),
+  ) as Promise<unknown> as Promise<void>);
 }
 
 const isStock = (m: Keymap) => m.source === "builtin" || m.plugin === "neovim";
@@ -74,10 +89,15 @@ export function exampleFor(m: Keymap): Example | undefined {
   if (m.group) return undefined;
   // A distro or plugin remap does something else than the stock key, so it only gets an example
   // recorded for it (AstroNvim's `<Leader>/`, better-escape's `jk`).
+  const index = INDEX();
+  if (!index) {
+    void loadExamples();
+    return undefined;
+  }
   const plugin = isStock(m) ? "" : (m.plugin ?? "");
   const id = seqId(m.keys);
   for (const mode of LOOKUP[m.mode] ?? []) {
-    const ex = INDEX.get(`${plugin}:${mode} ${id}`);
+    const ex = index.get(`${plugin}:${mode} ${id}`);
     if (ex) return ex;
   }
   return undefined;

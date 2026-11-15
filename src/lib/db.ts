@@ -1,7 +1,10 @@
-/** localStorage persistence of view preferences. Best-effort: blocked storage just means no cache. */
+/**
+ * localStorage persistence of view preferences. Best-effort: blocked storage just means no cache.
+ * The app stores nothing else: no IndexedDB, no cookies.
+ */
 const PREFS = "nvim-keymap:prefs";
-/** Keys written by older versions (keymap export, folder scan cache). */
-const LEGACY = ["nvim-keymap:export"];
+/** Theme choice, kept apart so the inline script in index.html can read it before the app loads. */
+const THEME = "nvim-keymap:theme";
 
 export interface Prefs {
   /** Category ids switched off in the legend. */
@@ -27,9 +30,7 @@ export const db = {
   },
   clear: () => {
     try {
-      [PREFS, ...LEGACY].forEach((k) => localStorage.removeItem(k));
-      // Older versions kept their cache in IndexedDB; drop that database too.
-      indexedDB.deleteDatabase("keyval-store");
+      [PREFS, THEME].forEach((k) => localStorage.removeItem(k));
     } catch {
       /* ignore */
     }

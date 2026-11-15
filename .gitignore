@@ -6,3 +6,4 @@ nvim-keymaps.json
 test-results
 playwright-report
 blob-report
+.lighthouseci

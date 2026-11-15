@@ -13,8 +13,8 @@ export function Switch(props: {
       onChange={(v) => props.onChange(v)}
     >
       <SwitchPrimitive.Input class="peer" />
-      <SwitchPrimitive.Control class="inline-flex h-5 w-9 items-center rounded-full bg-input transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-ring data-[checked]:bg-primary">
-        <SwitchPrimitive.Thumb class="size-4 translate-x-0.5 rounded-full bg-background shadow transition-transform data-[checked]:translate-x-[18px]" />
+      <SwitchPrimitive.Control class="inline-flex h-5 w-9 items-center rounded-full bg-input transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-ring data-checked:bg-primary">
+        <SwitchPrimitive.Thumb class="size-4 translate-x-0.5 rounded-full bg-background shadow-sm transition-transform data-checked:translate-x-4.5" />
       </SwitchPrimitive.Control>
       <SwitchPrimitive.Label>{props.children}</SwitchPrimitive.Label>
     </SwitchPrimitive.Root>

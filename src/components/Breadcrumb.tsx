@@ -40,7 +40,7 @@ export function Breadcrumb() {
               onClick={() => actions.goTo(i() + 1)}
             >
               <Show when={crumbs.isLeader(t, i())} fallback={<Kbd>{tokenLabel(t)}</Kbd>}>
-                <Kbd class="bg-group/20 text-group">Leader</Kbd>
+                <Kbd tone="leader">Leader</Kbd>
               </Show>
             </button>
           </>
@@ -57,7 +57,11 @@ export function Breadcrumb() {
       <span class="ml-auto flex items-center gap-1 text-xs text-muted-foreground">
         <Show
           when={crumbs.activeMods().length}
-          fallback="Click Ctrl / Alt / Shift (or hold them) for modifier layers"
+          fallback={
+            <span class="hidden sm:inline">
+              Click Ctrl / Alt / Shift (or hold them) for modifier layers
+            </span>
+          }
         >
           Showing
           <For each={crumbs.activeMods()}>{(m) => <Badge>{m}</Badge>}</For>
@@ -75,10 +79,10 @@ function CountChip() {
     <Show when={state.count()}>
       <span class="inline-flex items-center gap-1 text-xs" data-testid="count">
         <span class="text-muted-foreground">count</span>
-        <Kbd class="bg-primary/15 text-foreground">{state.count()}</Kbd>
+        <Kbd tone="count">{state.count()}</Kbd>
         <button
           type="button"
-          class="rounded px-1 text-muted-foreground hover:bg-accent"
+          class="rounded-sm px-1 text-muted-foreground hover:bg-accent"
           title="Clear the count (Esc)"
           onClick={() => actions.clearCount()}
         >

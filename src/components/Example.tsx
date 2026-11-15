@@ -105,7 +105,7 @@ function Pane(props: {
         <span>{props.title}</span>
         <ModeBadge mode={props.snap.mode} />
       </figcaption>
-      <pre class="overflow-x-auto py-1 font-mono text-xs leading-5" data-testid="example-pane">
+      <pre class="overflow-x-auto py-1 font-mono text-xs/5" data-testid="example-pane">
         <Index each={props.snap.lines}>
           {(line, i) => (
             <div class={cn("flex pr-2", props.marked.has(i) && TONE[props.tone])}>
@@ -166,7 +166,7 @@ function BufferLine(props: { text: string; line: number; snap: Snapshot; range?:
           <span
             class={cn(
               props.range && inRange(props.range, props.line, col) && RANGE_CLASS,
-              inSelection(props.snap, props.line, col) && "bg-[var(--cat-lsp-bg)]",
+              inSelection(props.snap, props.line, col) && "bg-(--cat-lsp-bg)",
               isCursor(col) && CURSOR_CLASS[cursorShape(props.snap.mode)],
             )}
           >
@@ -182,11 +182,11 @@ function ModeBadge(props: { mode: string }) {
   return (
     <span
       class={cn(
-        "rounded px-1 font-mono font-semibold",
+        "rounded-sm px-1 font-mono font-semibold",
         props.mode.startsWith("i")
-          ? "bg-[var(--mode-insert-bg)] text-[var(--mode-insert)]"
+          ? "bg-(--mode-insert-bg) text-(--mode-insert)"
           : isVisualMode(props.mode)
-            ? "bg-[var(--cat-lsp-bg)] text-[var(--cat-lsp)]"
+            ? "bg-(--cat-lsp-bg) text-(--cat-lsp)"
             : "bg-muted",
       )}
     >
@@ -196,8 +196,8 @@ function ModeBadge(props: { mode: string }) {
 }
 
 const DIFF_CLASS: Record<DiffLine["op"], string> = {
-  "-": "bg-red-500/15 text-red-400",
-  "+": "bg-emerald-500/15 text-emerald-400",
+  "-": "bg-red-500/15 text-red-800 dark:text-red-300",
+  "+": "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300",
   " ": "text-muted-foreground",
 };
 
@@ -205,7 +205,7 @@ const DIFF_CLASS: Record<DiffLine["op"], string> = {
 function DiffBlock(props: { diff: DiffLine[] }) {
   return (
     <pre
-      class="overflow-x-auto rounded-md border bg-background py-1 font-mono text-xs leading-5"
+      class="overflow-x-auto rounded-md border bg-background py-1 font-mono text-xs/5"
       data-testid="example-diff"
     >
       <For each={props.diff}>
@@ -221,7 +221,7 @@ function DiffBlock(props: { diff: DiffLine[] }) {
 
 function Code(props: { children: JSX.Element }) {
   return (
-    <code class="rounded bg-muted px-1 font-mono whitespace-pre text-foreground">
+    <code class="rounded-sm bg-muted px-1 font-mono whitespace-pre text-foreground">
       {props.children}
     </code>
   );

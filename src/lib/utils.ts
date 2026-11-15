@@ -1,9 +1,9 @@
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+/**
+ * Joins conditional class names (clsx). No tailwind-merge: setting it up cost a noticeable slice
+ * of startup on a phone, so components never pass a class that fights their own (a `tone` prop
+ * instead of a second background), and ESLint's no-conflicting-classes guards each string.
+ */
+export { clsx as cn } from "clsx";
 
 /** Strip Nerd Font private-use glyphs (AstroNvim puts icons in group names). */
 export function stripIcons(s: string | undefined): string | undefined {

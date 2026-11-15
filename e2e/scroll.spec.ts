@@ -39,6 +39,7 @@ test("hovering from key to key never moves the page", async ({ page }) => {
 test("selecting results from search doesn't resize the page either", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto("/");
+  await expect(page.getByRole("button", { name: /Undo/ }).first()).toBeVisible(); // app is up
   const heights = new Set<number>();
   for (const q of ["delete line", "find files", "undo", "inner word", "toggle explorer"]) {
     await page.keyboard.press("Control+k");

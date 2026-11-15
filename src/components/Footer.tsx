@@ -6,11 +6,11 @@ export function Footer() {
   const { actions } = app;
   return (
     <footer class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-4 text-xs text-muted-foreground">
-      <span>
+      <span class="hidden md:inline">
         Type on your real keyboard to walk the layers · <Kbd>Esc</Kbd> back · <Kbd>Ctrl</Kbd>{" "}
         <Kbd>K</Kbd> search
       </span>
-      <span class="ml-auto flex items-center gap-4">
+      <span class="flex flex-wrap items-center gap-x-4 gap-y-1 md:ml-auto">
         <span>Runs offline · nothing leaves your computer</span>
         <a
           href={PRIVACY}

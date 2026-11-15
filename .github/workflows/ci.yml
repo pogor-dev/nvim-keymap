@@ -34,7 +34,9 @@ jobs:
 
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium
-      - name: End-to-end tests
+      # Every spec on desktop, tablet and phone, each in light and dark (playwright.config.ts),
+      # including the axe WCAG 2.2 AA audit in e2e/a11y.spec.ts.
+      - name: End-to-end and accessibility tests
         run: pnpm test:e2e --trace off
       - name: Upload Playwright report
         if: failure()
@@ -43,3 +45,32 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  lighthouse:
+    name: Lighthouse ${{ matrix.device }} ${{ matrix.theme }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, tablet, desktop]
+        theme: [light, dark]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # Fails unless every category scores 100 (lighthouserc.cjs). Uses the runner's Chrome.
+      - name: Lighthouse
+        run: pnpm lighthouse ${{ matrix.device }}-${{ matrix.theme }}
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ matrix.device }}-${{ matrix.theme }}
+          path: .lighthouseci/reports
+          retention-days: 14
+          if-no-files-found: ignore

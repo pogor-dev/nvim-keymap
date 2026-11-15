@@ -10,6 +10,7 @@ import {
   mapsForTab,
   TABS,
   type LayerEntry,
+  type ModeTab,
 } from "./lib/model";
 import { createSearch } from "./lib/search";
 import type { KeyToken, Keymap, Mode } from "./lib/types";
@@ -46,24 +47,43 @@ function createAppStore() {
     const h = hidden();
     return h.length ? maps.filter((m) => m.group || !h.includes(categorize(m))) : maps;
   };
-  const tabMaps = createMemo(() => visible(mapsForTab(all(), tab())));
+  /** mapsForTab per tab, worked out once per keymap set and shared by the keyboard and counts. */
+  // (The memos below return functions over a snapshot on purpose: each re-runs, and hands out a
+  // fresh function, whenever what it read changes.)
+  const perTab = createMemo(() => {
+    const staticMaps = all();
+    const cache = new Map<string, Keymap[]>();
+    return (t: ModeTab) => {
+      let v = cache.get(t.id);
+      if (!v) cache.set(t.id, (v = mapsForTab(staticMaps, t)));
+      return v;
+    };
+  });
+  const tabMaps = createMemo(() => visible(perTab()(tab())));
   const index = createMemo(() => buildIndex(tabMaps()));
   const layer = createMemo(() => index().get(seqId(prefix())) ?? new Map<string, LayerEntry>());
   const tabCounts = createMemo(() =>
     Object.fromEntries(
-      TABS.map((t) => [
-        t.id,
-        visible(mapsForTab(all(), t)).filter((m) => !m.group && !m.derived).length,
-      ]),
+      TABS.map((t) => [t.id, visible(perTab()(t)).filter((m) => !m.group && !m.derived).length]),
     ),
   );
-  /** One entry per (mode, key sequence), used for search. */
-  const searchable = createMemo(() =>
-    visible(SHOWN_MODES.flatMap((m) => mapsForTab(all(), { id: m, label: m, modes: [m] }))).filter(
-      (m) => !m.derived,
-    ),
-  );
-  const search = createMemo(() => createSearch(searchable(), leader()));
+  /**
+   * Search over one entry per (mode, key sequence). The index is built on the first query rather
+   * than at startup; it's rebuilt only when the legend filter changes.
+   */
+  const search = createMemo(() => {
+    const staticMaps = all();
+    const staticHidden = hidden();
+    const staticLeader = leader();
+    let run: ReturnType<typeof createSearch> | undefined;
+    return (query: string, limit?: number) =>
+      (run ??= createSearch(
+        SHOWN_MODES.flatMap((m) => mapsForTab(staticMaps, { id: m, label: m, modes: [m] })).filter(
+          (m) => !m.derived && (m.group || !staticHidden.includes(categorize(m))),
+        ),
+        staticLeader,
+      ))(query, limit);
+  });
   const selected = createMemo(() => {
     const id = selectedId();
     // operator + motion pairs aren't searchable, but `y2w` typed on the keyboard selects one
@@ -139,6 +159,23 @@ function createAppStore() {
       actions.press(t);
     },
     back: () => actions.goTo(prefix().length - 1),
+    /**
+     * A key typed on the real keyboard or tapped on screen: Esc and Backspace step back out of a
+     * layer (or undo a count) as in Neovim; anything else is a normal press.
+     */
+    type: (t: KeyToken) => {
+      const plain = !t.ctrl && !t.alt && !t.shift;
+      const esc = plain && t.key === "Esc";
+      const bs = plain && t.key === "BS";
+      // A count typed after an operator (`y2`) is undone before leaving the operator's layer.
+      const opCount = !!count() && countAfterOp();
+      if (esc && opCount) return actions.clearCount();
+      if (bs && opCount && !countUsed()) return actions.eraseCountDigit();
+      if ((esc || bs) && prefix().length) return actions.back();
+      if (esc && count()) return actions.clearCount();
+      if (bs && count() && !countUsed()) return actions.eraseCountDigit();
+      actions.press(t);
+    },
     clearCount: () =>
       batch(() => {
         setCount("");

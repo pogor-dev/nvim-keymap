@@ -30,7 +30,7 @@ export function Details() {
         <Show when={state.selected()}>
           <button
             type="button"
-            class="rounded px-1.5 text-xs text-muted-foreground hover:bg-accent"
+            class="rounded-sm px-1.5 text-xs text-muted-foreground hover:bg-accent"
             onClick={() => actions.select(null)}
             title="Unpin the selected key so hovering shows full details again"
           >

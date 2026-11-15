@@ -1,4 +1,5 @@
 import { app } from "~/store";
+import { ThemeToggle } from "./ThemeToggle";
 
 const leaderName = (l: string) => (l === " " ? "Space" : l);
 
@@ -16,6 +17,7 @@ export function Toolbar() {
           <code class="text-foreground">{leaderName(state.leaderRaw())}</code>
         </p>
       </div>
+      <ThemeToggle />
     </header>
   );
 }

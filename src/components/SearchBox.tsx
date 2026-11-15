@@ -24,12 +24,14 @@ export function SearchBox() {
           onFocus={search.onFocus}
           onBlur={search.onBlur}
           onKeyDown={search.onKeyDown}
-          placeholder='Search keymaps — "find files", "<leader>b", "close buffer m:n", "p:copilot"'
-          class="h-full w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+          placeholder='Search keymaps: "find files", "<leader>b", "m:n", "p:copilot"'
+          class="size-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           aria-label="Search keymaps"
           data-search
         />
-        <Kbd class="hidden sm:inline-flex">Ctrl K</Kbd>
+        <span class="hidden sm:contents">
+          <Kbd>Ctrl K</Kbd>
+        </span>
       </div>
 
       <Show when={search.open()}>

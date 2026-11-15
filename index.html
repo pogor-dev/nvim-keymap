@@ -1,15 +1,24 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Offline by design: the browser refuses every request to another host. See #/privacy. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'sha256-6kUVGbb+KzhCZE7eL/nUaeL/hlBz4VC2raKPko8+DUU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Theme before first paint (mirrors src/lib/theme.ts). Inline so it doesn't block rendering;
+         the CSP allows exactly this script by its hash, checked by src/lib/csp.test.ts. -->
+    <!-- prettier-ignore -->
+    <script>(function(){var p="system";try{p=localStorage.getItem("nvim-keymap:theme")||"system"}catch(e){}var d=p==="dark"||(p!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light"})()</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Neovim Keymap</title>
+    <meta
+      name="description"
+      content="Every Neovim 0.12 and AstroNvim v6 default keymap on an on-screen keyboard, each with a plain explanation and a before/after example recorded in a real Neovim."
+    />
   </head>
   <body>
     <div id="root"></div>

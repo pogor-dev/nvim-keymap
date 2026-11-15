@@ -3,11 +3,24 @@
 A browser app that draws every default Neovim and [AstroNvim](https://docs.astronvim.com/mappings)
 keybinding on an on-screen keyboard, one layer per mode, leader key and prefix, with fuzzy search.
 
+**Live: <https://pogor-dev.github.io/nvim-keymap/>**
+
 > [!WARNING]
 > **AI-generated.** This project was written largely with an AI coding assistant (Claude). It has
 > been tested, but not exhaustively reviewed. Use it at your own risk: it is provided "as is",
 > without warranty of any kind (see [LICENSE](LICENSE)). The keymaps it shows may be incomplete or
 > wrong, so double-check against `:map` in Neovim before relying on them.
+
+## ✅ Lighthouse Score
+
+<p align="center">
+  <a href="https://pagespeed.web.dev/report?url=https%3A%2F%2Fpogor-dev.github.io%2Fnvim-keymap%2F&form_factor=desktop">
+    <img width="710" alt="Neovim Keymap Lighthouse Score" src="docs/lighthouse-score.svg">
+  </a>
+</p>
+
+CI fails unless every category scores 100 on mobile, tablet and desktop, in both light and dark
+themes. `pnpm build && pnpm lighthouse` redraws the image from a full local run.
 
 ## Run it
 
@@ -82,18 +95,20 @@ pasted in alongside these.
 
 ## Scripts
 
-| Script                              | What it does                                     |
-| ----------------------------------- | ------------------------------------------------ |
-| `pnpm dev`                          | Dev server                                       |
-| `pnpm build`                        | Type-check and production build                  |
-| `pnpm lint` / `pnpm lint:fix`       | ESLint (typescript-eslint + eslint-plugin-solid) |
-| `pnpm format` / `pnpm format:check` | Prettier (with the Tailwind class sorter)        |
-| `pnpm typecheck`                    | `tsc -b`                                         |
-| `pnpm test` / `pnpm test:watch`     | Vitest unit tests                                |
-| `pnpm test:e2e`                     | Playwright end-to-end tests (production build)   |
-| `pnpm check`                        | Everything CI runs                               |
-| `pnpm gen:examples`                 | Re-record key examples with Neovim               |
-| `pnpm gen:index`                    | Rebuild the built-in key list from `:help index` |
+| Script                              | What it does                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------- |
+| `pnpm dev`                          | Dev server                                                                |
+| `pnpm build`                        | Type-check and production build                                           |
+| `pnpm lint` / `pnpm lint:fix`       | ESLint (typescript-eslint, eslint-plugin-solid, Tailwind class checks)    |
+| `pnpm format` / `pnpm format:check` | Prettier (with the Tailwind class sorter)                                 |
+| `pnpm typecheck`                    | `tsc -b`                                                                  |
+| `pnpm test` / `pnpm test:watch`     | Vitest unit tests                                                         |
+| `pnpm test:e2e`                     | Playwright end-to-end tests (production build)                            |
+| `pnpm check`                        | Everything CI runs                                                        |
+| `pnpm lighthouse [mobile-dark …]`   | Lighthouse CI on `dist/` for each device × theme (run `pnpm build` first) |
+| `pnpm lighthouse:badge`             | Redraw `docs/lighthouse-score.svg` from the last Lighthouse reports       |
+| `pnpm gen:examples`                 | Re-record key examples with Neovim                                        |
+| `pnpm gen:index`                    | Rebuild the built-in key list from `:help index`                          |
 
 VS Code formats on save with Prettier and applies ESLint fixes; the recommended extensions are in
 `.vscode/extensions.json`.
@@ -103,7 +118,8 @@ TypeScript is pinned to 6.0 because typescript-eslint doesn't support TypeScript
 ## CI/CD
 
 - **Pull requests** run `.github/workflows/ci.yml`: Prettier check, ESLint, typecheck, Vitest, a
-  production build and Playwright end-to-end tests against it. `pnpm check` runs the same steps locally.
+  production build, then Playwright end-to-end tests and an axe (WCAG 2.2 AA) accessibility audit on desktop, tablet and phone in both light and dark themes, plus Lighthouse for the same six device/theme combinations requiring 100 in every category (`lighthouserc.cjs`). `pnpm check` runs the same steps locally,
+  except Lighthouse (`pnpm build && pnpm lighthouse`).
 - **Pushes to `main`** run `.github/workflows/deploy.yml`: the same checks, then a build with the
   right base path, deployed to GitHub Pages.
 
